@@ -1,0 +1,29 @@
+services:
+  mtproxy:
+    build: .
+    container_name: mtproxy
+    restart: unless-stopped
+    ports:
+      - "${PORT:-443}:${PORT:-443}"
+      - "${STATS_PORT:-8888}:${STATS_PORT:-8888}"
+    environment:
+      - SECRET=${SECRET:-}
+      - PORT=${PORT:-443}
+      - STATS_PORT=${STATS_PORT:-8888}
+      - WORKERS=${WORKERS:-1}
+      - MAX_CONNECTIONS=${MAX_CONNECTIONS:-60000}
+      - PROXY_TAG=${PROXY_TAG:-}
+      - RANDOM_PADDING=${RANDOM_PADDING:-}
+      - EE_DOMAIN=${EE_DOMAIN:-}
+      - EXTERNAL_IP=${EXTERNAL_IP:-}
+    volumes:
+      - mtproxy-data:/opt/mtproxy
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - SETUID
+      - SETGID
+
+volumes:
+  mtproxy-data:
